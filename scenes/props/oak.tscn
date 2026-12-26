@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/shadow_large.png" id="1_fg6ts"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/oak.png" id="2_h7vln"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5vwrg"]
+size = Vector2(14, 8)
+
+[node name="Oak" type="StaticBody2D" unique_id=1896528657 groups=["tall"]]
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1609602273]
+z_index = -1
+position = Vector2(0, -1)
+texture = ExtResource("1_fg6ts")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2064259263]
+texture = ExtResource("2_h7vln")
+centered = false
+offset = Vector2(-30, -66)
+
+[node name="Solid" type="CollisionShape2D" parent="." unique_id=758411573]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_5vwrg")

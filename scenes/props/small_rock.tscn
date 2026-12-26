@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/shadow_small.png" id="1_ltecu"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/small_rock.png" id="2_glm0y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kqvml"]
+size = Vector2(13, 7)
+
+[node name="SmallRock" type="StaticBody2D" unique_id=1445022011]
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=436951507]
+z_index = -1
+position = Vector2(0, -1)
+texture = ExtResource("1_ltecu")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1901863831]
+texture = ExtResource("2_glm0y")
+centered = false
+offset = Vector2(-8, -11)
+
+[node name="Solid" type="CollisionShape2D" parent="." unique_id=1087732979]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_kqvml")

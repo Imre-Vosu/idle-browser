@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/shadow_large.png" id="1_f4na7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/scrap.png" id="2_pcjo5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h808c"]
+size = Vector2(34, 10)
+
+[node name="Scrap" type="StaticBody2D" unique_id=1013352275]
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1249706022]
+z_index = -1
+position = Vector2(0, -1)
+texture = ExtResource("1_f4na7")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=264628859]
+texture = ExtResource("2_pcjo5")
+centered = false
+offset = Vector2(-20, -26)
+
+[node name="Solid" type="CollisionShape2D" parent="." unique_id=51288356]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_h808c")

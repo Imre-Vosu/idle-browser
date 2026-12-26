@@ -1,0 +1,12 @@
+{
+	"protocol": 4,
+	"tick_rate": 20,
+	"units_per_pixel": 16,
+	"step_units": 48,
+	"foot_half_width": 80,
+	"foot_height": 64,
+	"zone_capacity": 50,
+	"name_max_length": 16,
+	"start_map": "desert_town",
+	"helmets": ["none", "knight", "viking", "wizard", "straw", "crown"]
+}

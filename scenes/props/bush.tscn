@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/shadow_medium.png" id="1_pxw4a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/bush.png" id="2_y62c1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_co27k"]
+size = Vector2(24, 9)
+
+[node name="Bush" type="StaticBody2D" unique_id=477578860]
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1849035717]
+z_index = -1
+position = Vector2(0, -2)
+texture = ExtResource("1_pxw4a")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=899722054]
+texture = ExtResource("2_y62c1")
+centered = false
+offset = Vector2(-16, -22)
+
+[node name="Solid" type="CollisionShape2D" parent="." unique_id=1533808825]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_co27k")

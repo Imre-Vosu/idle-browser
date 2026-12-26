@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/shadow_medium.png" id="1_23bn4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/pine.png" id="2_8b61x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mrxsc"]
+size = Vector2(12, 8)
+
+[node name="Pine" type="StaticBody2D" unique_id=1979233315 groups=["tall"]]
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=477699723]
+z_index = -1
+position = Vector2(0, -1)
+texture = ExtResource("1_23bn4")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1827937600]
+texture = ExtResource("2_8b61x")
+centered = false
+offset = Vector2(-22, -74)
+
+[node name="Solid" type="CollisionShape2D" parent="." unique_id=296209290]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_mrxsc")

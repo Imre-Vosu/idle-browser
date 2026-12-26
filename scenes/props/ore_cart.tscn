@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/shadow_medium.png" id="1_218cn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/ore_cart.png" id="2_pb7hp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_avwjl"]
+size = Vector2(28, 10)
+
+[node name="OreCart" type="StaticBody2D" unique_id=1946449466]
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=2007429306]
+z_index = -1
+position = Vector2(0, -1)
+texture = ExtResource("1_218cn")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=416473864]
+texture = ExtResource("2_pb7hp")
+centered = false
+offset = Vector2(-16, -25)
+
+[node name="Solid" type="CollisionShape2D" parent="." unique_id=618120276]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_avwjl")

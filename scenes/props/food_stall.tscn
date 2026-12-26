@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/props/food_stall.png" id="1_jwndr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2yumj"]
+size = Vector2(46, 12)
+
+[node name="FoodStall" type="StaticBody2D" unique_id=435734690 groups=["tall"]]
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1857974855]
+texture = ExtResource("1_jwndr")
+centered = false
+offset = Vector2(-26, -46)
+
+[node name="Solid" type="CollisionShape2D" parent="." unique_id=1034238984]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_2yumj")

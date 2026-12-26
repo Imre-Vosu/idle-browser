@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/props/clay_hut.png" id="1_vepsf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qaxp1"]
+size = Vector2(56, 24)
+
+[node name="ClayHut" type="StaticBody2D" unique_id=894509195 groups=["tall"]]
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=113903795]
+texture = ExtResource("1_vepsf")
+centered = false
+offset = Vector2(-33, -60)
+
+[node name="Solid" type="CollisionShape2D" parent="." unique_id=1915743435]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_qaxp1")

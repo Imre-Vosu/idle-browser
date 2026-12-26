@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cave/cave_room.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/cave/cave_shape.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/cave/cave_doorway.gd" id="3"]
+
+[node name="CaveBend" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Room" type="Node2D" parent="."]
+y_sort_enabled = true
+script = ExtResource("1")
+size = Vector2i(752, 560)
+variation = 2
+
+[node name="Floor" type="Polygon2D" parent="Room"]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(414, 136, 462, 129, 515, 110, 576, 104, 634, 110, 671, 134, 691, 173, 677, 223, 642, 273, 598, 291, 559, 298, 519, 291, 481, 310, 418, 330, 365, 320, 326, 293, 295, 279, 265, 284, 253, 310, 263, 338, 295, 354, 330, 381, 353, 416, 339, 455, 305, 478, 251, 493, 179, 493, 126, 479, 87, 451, 70, 412, 71, 364, 84, 324, 99, 294, 135, 286, 172, 286, 202, 261, 210, 221, 249, 192, 295, 206, 335, 229, 369, 250, 390, 238, 383, 210, 376, 184, 390, 155)
+script = ExtResource("2")
+
+[node name="ToCave" type="Node2D" parent="Room"]
+position = Vector2(216, 495)
+script = ExtResource("3")
+direction = 1
+width = 56
+to_map = "desert_cave"
+arrive_at = "FromBend"
+
+[node name="Onward" type="Node2D" parent="Room"]
+position = Vector2(576, 105)
+script = ExtResource("3")
+
+[node name="Peak" type="Marker2D" parent="Room"]
+position = Vector2(133, 286)
+
+[node name="Peak2" type="Marker2D" parent="Room"]
+position = Vector2(249, 192)
+
+[node name="Spawn" type="Marker2D" parent="."]
+position = Vector2(216, 430)
+
+[node name="Arrivals" type="Node2D" parent="."]
+
+[node name="FromCave" type="Marker2D" parent="Arrivals"]
+position = Vector2(216, 509)
+
+[node name="Things" type="Node2D" parent="."]
+y_sort_enabled = true

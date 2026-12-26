@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/shadow_medium.png" id="1_teqvs"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/stump.png" id="2_v1h7c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y3xlc"]
+size = Vector2(18, 9)
+
+[node name="Stump" type="StaticBody2D" unique_id=879799873]
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1571363892]
+z_index = -1
+position = Vector2(0, -2)
+texture = ExtResource("1_teqvs")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1011853106]
+texture = ExtResource("2_v1h7c")
+centered = false
+offset = Vector2(-11, -16)
+
+[node name="Solid" type="CollisionShape2D" parent="." unique_id=1179914488]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_y3xlc")

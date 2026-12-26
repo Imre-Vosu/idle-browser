@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/props/clay_house.png" id="1_fdfer"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rgbxv"]
+size = Vector2(104, 28)
+
+[node name="ClayHouse" type="StaticBody2D" unique_id=1013956038 groups=["tall"]]
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2089166321]
+texture = ExtResource("1_fdfer")
+centered = false
+offset = Vector2(-56, -80)
+
+[node name="Solid" type="CollisionShape2D" parent="." unique_id=1253459452]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_rgbxv")

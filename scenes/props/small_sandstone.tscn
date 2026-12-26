@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/shadow_small.png" id="1_p2duv"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/small_sandstone.png" id="2_gralj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2cxt3"]
+size = Vector2(13, 7)
+
+[node name="SmallSandstone" type="StaticBody2D" unique_id=79700084]
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1628423746]
+z_index = -1
+position = Vector2(0, -1)
+texture = ExtResource("1_p2duv")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1745322129]
+texture = ExtResource("2_gralj")
+centered = false
+offset = Vector2(-8, -11)
+
+[node name="Solid" type="CollisionShape2D" parent="." unique_id=797873254]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_2cxt3")

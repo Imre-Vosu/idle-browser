@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/shadow_small.png" id="1_30xba"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/small_cactus.png" id="2_cy4bq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nh76l"]
+size = Vector2(14, 7)
+
+[node name="SmallCactus" type="StaticBody2D" unique_id=1788686085]
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=260700067]
+z_index = -1
+position = Vector2(0, -1)
+texture = ExtResource("1_30xba")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1916062272]
+texture = ExtResource("2_cy4bq")
+centered = false
+offset = Vector2(-9, -14)
+
+[node name="Solid" type="CollisionShape2D" parent="." unique_id=1302815295]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_nh76l")

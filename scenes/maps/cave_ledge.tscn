@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cave/cave_room.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/cave/cave_shape.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/cave/cave_doorway.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/cave/cave_stairs.gd" id="4"]
+
+[node name="CaveLedge" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Room" type="Node2D" parent="."]
+y_sort_enabled = true
+script = ExtResource("1")
+size = Vector2i(752, 568)
+variation = 4
+
+[node name="UpperFloor" type="Polygon2D" parent="Room"]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(163, 143, 216, 120, 282, 110, 344, 104, 405, 104, 467, 104, 520, 108, 581, 124, 634, 134, 669, 155, 689, 187, 678, 219, 647, 249, 590, 261, 528, 263, 471, 254, 425, 250, 350, 250, 282, 259, 212, 263, 154, 252, 111, 221, 113, 177, 132, 155)
+script = ExtResource("2")
+
+[node name="LowerFloor" type="Polygon2D" parent="Room"]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(104, 400, 108, 358, 141, 337, 190, 340, 234, 361, 282, 363, 317, 347, 350, 346, 425, 346, 462, 349, 502, 367, 546, 365, 594, 349, 639, 363, 648, 405, 616, 443, 564, 481, 502, 502, 427, 509, 344, 509, 278, 504, 213, 493, 159, 470, 118, 439)
+script = ExtResource("2")
+wall_height = 94
+side_height = 84
+
+[node name="ToCave" type="Node2D" parent="Room"]
+position = Vector2(385, 509)
+script = ExtResource("3")
+direction = 1
+width = 60
+to_map = "desert_cave"
+arrive_at = "FromLedge"
+
+[node name="Onward" type="Node2D" parent="Room"]
+position = Vector2(405, 104)
+script = ExtResource("3")
+
+[node name="Stairs" type="Node2D" parent="Room"]
+position = Vector2(345, 251)
+script = ExtResource("4")
+size = Vector2i(81, 96)
+bend = 30
+
+[node name="Spawn" type="Marker2D" parent="."]
+position = Vector2(385, 448)
+
+[node name="Arrivals" type="Node2D" parent="."]
+
+[node name="FromCave" type="Marker2D" parent="Arrivals"]
+position = Vector2(385, 523)
+
+[node name="Things" type="Node2D" parent="."]
+y_sort_enabled = true

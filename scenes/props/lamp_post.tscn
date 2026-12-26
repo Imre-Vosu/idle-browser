@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/shadow_small.png" id="1_khthp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/lamp_post.png" id="2_kdfvm"]
+[ext_resource type="Material" path="res://assets/glow_material.tres" id="3_h6145"]
+[ext_resource type="Texture2D" path="res://assets/sprites/glow_small.png" id="4_27guv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5su4i"]
+size = Vector2(7, 5)
+
+[node name="LampPost" type="StaticBody2D" unique_id=2123785571]
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1848279308]
+z_index = -1
+position = Vector2(0, -1)
+texture = ExtResource("1_khthp")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=570756617]
+texture = ExtResource("2_kdfvm")
+centered = false
+offset = Vector2(-9, -38)
+
+[node name="Solid" type="CollisionShape2D" parent="." unique_id=999527104]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_5su4i")
+
+[node name="Glow" type="Sprite2D" parent="." unique_id=216650227]
+modulate = Color(1, 0.74509805, 0.41568628, 0.55)
+z_index = 5
+material = ExtResource("3_h6145")
+position = Vector2(0, -30)
+texture = ExtResource("4_27guv")

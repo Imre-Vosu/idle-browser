@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cave/cave_room.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/cave/cave_shape.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/cave/cave_doorway.gd" id="3"]
+
+[node name="DesertCave" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Room" type="Node2D" parent="."]
+y_sort_enabled = true
+script = ExtResource("1")
+size = Vector2i(752, 560)
+variation = 1
+
+[node name="Floor" type="Polygon2D" parent="Room"]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(128, 148, 157, 116, 216, 112, 300, 111, 385, 107, 467, 111, 550, 112, 618, 116, 652, 159, 685, 207, 694, 247, 682, 280, 664, 311, 667, 346, 680, 382, 660, 429, 608, 471, 546, 491, 467, 496, 414, 501, 348, 501, 256, 494, 194, 489, 137, 467, 95, 432, 85, 388, 97, 348, 101, 309, 87, 272, 69, 238, 90, 185)
+script = ExtResource("2")
+
+[node name="Island" type="Polygon2D" parent="Room"]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(282, 236, 339, 225, 385, 232, 436, 223, 489, 237, 537, 265, 562, 302, 533, 348, 484, 370, 436, 383, 383, 378, 330, 383, 275, 368, 225, 339, 198, 302, 229, 264)
+script = ExtResource("2")
+kind = 1
+
+[node name="ToTown" type="Node2D" parent="Room"]
+position = Vector2(381, 498)
+script = ExtResource("3")
+direction = 1
+width = 60
+to_map = "desert_town"
+arrive_at = "FromCave"
+
+[node name="ToHollow" type="Node2D" parent="Room"]
+position = Vector2(214, 112)
+script = ExtResource("3")
+to_map = "cave_hollow"
+arrive_at = "FromCave"
+
+[node name="ToLedge" type="Node2D" parent="Room"]
+position = Vector2(385, 108)
+script = ExtResource("3")
+to_map = "cave_ledge"
+arrive_at = "FromCave"
+
+[node name="ToBend" type="Node2D" parent="Room"]
+position = Vector2(553, 112)
+script = ExtResource("3")
+to_map = "cave_bend"
+arrive_at = "FromCave"
+
+[node name="Spawn" type="Marker2D" parent="."]
+position = Vector2(381, 454)
+
+[node name="Arrivals" type="Node2D" parent="."]
+
+[node name="FromTown" type="Marker2D" parent="Arrivals"]
+position = Vector2(381, 512)
+
+[node name="FromHollow" type="Marker2D" parent="Arrivals"]
+position = Vector2(214, 132)
+
+[node name="FromLedge" type="Marker2D" parent="Arrivals"]
+position = Vector2(385, 128)
+
+[node name="FromBend" type="Marker2D" parent="Arrivals"]
+position = Vector2(553, 132)
+
+[node name="Things" type="Node2D" parent="."]
+y_sort_enabled = true

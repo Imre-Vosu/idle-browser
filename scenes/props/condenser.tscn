@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/shadow_medium.png" id="1_xuyc4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/condenser.png" id="2_wwgrw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k2bhg"]
+size = Vector2(18, 9)
+
+[node name="Condenser" type="StaticBody2D" unique_id=2002993619 groups=["tall"]]
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=375571889]
+z_index = -1
+position = Vector2(0, -1)
+texture = ExtResource("1_xuyc4")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1305297476]
+texture = ExtResource("2_wwgrw")
+centered = false
+offset = Vector2(-15, -66)
+
+[node name="Solid" type="CollisionShape2D" parent="." unique_id=2062799324]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_k2bhg")

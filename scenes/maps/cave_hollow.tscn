@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cave/cave_room.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/cave/cave_shape.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/cave/cave_doorway.gd" id="3"]
+
+[node name="CaveHollow" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Room" type="Node2D" parent="."]
+y_sort_enabled = true
+script = ExtResource("1")
+size = Vector2i(752, 568)
+variation = 3
+
+[node name="Floor" type="Polygon2D" parent="Room"]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(234, 106, 304, 101, 386, 115, 458, 102, 537, 109, 603, 131, 652, 168, 689, 203, 701, 243, 689, 287, 660, 317, 632, 347, 629, 379, 643, 407, 652, 437, 627, 474, 572, 495, 511, 504, 423, 509, 339, 509, 256, 506, 196, 499, 138, 476, 111, 441, 120, 407, 132, 379, 134, 347, 108, 316, 74, 287, 64, 243, 81, 203, 120, 166, 163, 127)
+script = ExtResource("2")
+
+[node name="LeftWall" type="Polygon2D" parent="Room"]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-8, 210, 80, 212, 132, 206, 176, 212, 216, 229, 233, 254, 222, 275, 176, 268, 132, 259, 80, 259, -8, 259)
+script = ExtResource("2")
+kind = 1
+
+[node name="RightWall" type="Polygon2D" parent="Room"]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(775, 210, 685, 212, 632, 205, 588, 210, 548, 231, 530, 256, 542, 275, 588, 266, 632, 259, 685, 259, 775, 259)
+script = ExtResource("2")
+kind = 1
+
+[node name="ToCave" type="Node2D" parent="Room"]
+position = Vector2(381, 509)
+script = ExtResource("3")
+direction = 1
+width = 60
+to_map = "desert_cave"
+arrive_at = "FromHollow"
+
+[node name="OnwardLeft" type="Node2D" parent="Room"]
+position = Vector2(76, 286)
+script = ExtResource("3")
+direction = 2
+width = 46
+
+[node name="OnwardRight" type="Node2D" parent="Room"]
+position = Vector2(689, 286)
+script = ExtResource("3")
+direction = 3
+width = 46
+
+[node name="Spawn" type="Marker2D" parent="."]
+position = Vector2(381, 430)
+
+[node name="Arrivals" type="Node2D" parent="."]
+
+[node name="FromCave" type="Marker2D" parent="Arrivals"]
+position = Vector2(381, 523)
+
+[node name="Things" type="Node2D" parent="."]
+y_sort_enabled = true

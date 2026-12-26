@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/props/ship_wreck.png" id="1_klmx8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sxl78"]
+size = Vector2(104, 30)
+
+[node name="ShipWreck" type="StaticBody2D" unique_id=1954857062 groups=["tall"]]
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1621782919]
+texture = ExtResource("1_klmx8")
+centered = false
+offset = Vector2(-62, -68)
+
+[node name="Solid" type="CollisionShape2D" parent="." unique_id=1683896160]
+position = Vector2(0, -19)
+shape = SubResource("RectangleShape2D_sxl78")

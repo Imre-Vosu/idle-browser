@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/shadow_medium.png" id="1_v84ce"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/berry_bush.png" id="2_wh6e2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vsttu"]
+size = Vector2(24, 9)
+
+[node name="BerryBush" type="StaticBody2D" unique_id=213344541]
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=631317752]
+z_index = -1
+position = Vector2(0, -2)
+texture = ExtResource("1_v84ce")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=234419085]
+texture = ExtResource("2_wh6e2")
+centered = false
+offset = Vector2(-16, -22)
+
+[node name="Solid" type="CollisionShape2D" parent="." unique_id=523758543]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_vsttu")

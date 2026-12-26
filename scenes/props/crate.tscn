@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/shadow_medium.png" id="1_yyq4m"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/crate.png" id="2_ou5ok"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rc6k0"]
+size = Vector2(18, 9)
+
+[node name="Crate" type="StaticBody2D" unique_id=765283957]
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1332576590]
+z_index = -1
+position = Vector2(0, -1)
+texture = ExtResource("1_yyq4m")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1570330919]
+texture = ExtResource("2_ou5ok")
+centered = false
+offset = Vector2(-10, -19)
+
+[node name="Solid" type="CollisionShape2D" parent="." unique_id=672793376]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_rc6k0")

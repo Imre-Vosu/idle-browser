@@ -1,0 +1,14 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Exported games
+/build/*
+!/build/.gdignore
+
+# Server
+node_modules/
+/server/data/
+
+# Obsidian window layout
+/docs/.obsidian/workspace*.json
