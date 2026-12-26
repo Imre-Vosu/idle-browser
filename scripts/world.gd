@@ -3,6 +3,7 @@ extends Node2D
 ## Shows the current map and everyone in it.
 
 const CHARACTER := preload("res://scenes/character.tscn")
+## For places that weren't made in the level editor.
 const MAPS := "res://scenes/maps/%s.tscn"
 ## Seconds between new routes while a finger or mouse button is held down.
 const REROUTE_INTERVAL := 0.2
@@ -216,7 +217,7 @@ func _show_map(map_name: String) -> void:
 	if _map != null:
 		_map.queue_free()
 	_map_name = map_name
-	_map = load(MAPS % map_name).instantiate()
+	_map = LevelView.create(Level.open(map_name)) if Level.exists(map_name) else load(MAPS % map_name).instantiate()
 	add_child(_map)
 	move_child(_map, 0)
 	_movement = Movement.from_file(map_name)

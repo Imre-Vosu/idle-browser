@@ -1,8 +1,11 @@
 ---
 tags: [tech]
-status: done
+status: replaced
 ---
 # Cave Rooms
+
+> [!warning] Replaced by the [[Level Editor]]
+> This is how the cave rooms were generated at first. All four are levels now, and the game no longer uses the scenes described here. Saving one of those scenes changes nothing. `tools/port_caves.gd` made the levels out of them.
 
 The rooms of the [[Mining Cave]] are not painted with tiles. You draw the outline of the floor, and the game puts the ground, walls, shadows, plants and solid edges around it. Everything is drawn again as soon as you change something in the editor.
 

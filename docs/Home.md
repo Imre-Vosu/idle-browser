@@ -27,6 +27,7 @@ A multiplayer pixel-art idle game set across zones and planets, for browser, pho
 ## Tech
 
 - [[Multiplayer]]
+- [[Level Editor]]
 - [[Maps]]
 - [[Cave Rooms]]
 - [[Art Style]]

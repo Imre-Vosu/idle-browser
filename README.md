@@ -41,6 +41,16 @@ Then press F5 in Godot, or open <http://localhost:8080> to play the exported web
 - Bots: `npm run bots -- 20`, in a second terminal in `server`, adds 20 wandering
   players. They are saved as real accounts, so only use them on a test database.
 
+## Edit levels
+
+Press **Level Editor** at the top right in Godot, or run:
+
+```powershell
+godot --path . res://tools/level_editor/level_editor.tscn
+```
+
+See [Level Editor](docs/Tech/Level%20Editor.md) for what everything does.
+
 ## Export the web build
 
 Project > Export > Web, to `build/web/index.html`. The server hosts that folder, and
@@ -55,7 +65,8 @@ network, use `ws://<your PC's IP>:8080/ws`.
 | Path | What |
 | --- | --- |
 | `docs/` | Vision, world, systems, todos and technical notes |
-| `scenes/maps/` | The maps. See [Maps](docs/Tech/Maps.md) before editing one |
+| `levels/` | The caves, made in the [Level Editor](docs/Tech/Level%20Editor.md) |
+| `scenes/maps/` | The town, and other maps made in Godot. See [Maps](docs/Tech/Maps.md) before editing one |
 | `scenes/props/` | Buildings, rocks, trees and so on, with their solid area |
 | `scripts/` | The client |
 | `shared/` | Rules and map collisions, read by both client and server |
@@ -79,8 +90,13 @@ In this folder:
 godot --headless --path . --script tests/test_movement.gd
 ```
 
-The second one replays a walk recorded by the server, to prove that both copies of the
-movement code match, and tries routes on every map.
+```powershell
+godot --headless --path . --script tests/test_levels.gd
+```
+
+The first of these replays a walk recorded by the server, to prove that both copies of
+the movement code match, and tries routes on every map. The other checks that every level
+can be read and written, has no mistakes, and that the game knows its latest walls.
 
 Before letting strangers play, see [Going Public](docs/Tech/Going%20Public.md).
 

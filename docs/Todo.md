@@ -7,7 +7,7 @@ What to do and in which order. Details live in the linked notes, and decisions t
 
 ## Now
 
-- [ ] Walk through the new [[Mining Cave]], and decide what should look different
+- [ ] Touch up the [[Mining Cave]] in the [[Level Editor]]
 - [ ] Rework [[Desert Town]] in the same style
 - [ ] More rooms behind the open ways in the [[Mining Cave]]
 - [ ] Answer the first three [[Open Questions]], so that [[Mining]] can start
@@ -42,3 +42,4 @@ What to do and in which order. Details live in the linked notes, and decisions t
 - [x] Doorways between maps: [[Maps]]
 - [x] The cave rebuilt as four rooms: [[Mining Cave]], [[Cave Rooms]]
 - [x] Zoomed out, so most of a room is visible: [[Maps]]
+- [x] An editor for levels, with all cave rooms in it: [[Level Editor]]

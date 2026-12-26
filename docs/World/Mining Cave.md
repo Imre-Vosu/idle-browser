@@ -18,7 +18,7 @@ The mine under the cliffs of [[Desert Town]], and the first place to gather anyt
 | Hollow (bottom left) | `cave_hollow` | Walls reaching in from both sides | Entrance |
 | Ledge (bottom right) | `cave_ledge` | Two levels with stairs, and a stepped wall between them | Entrance |
 
-The names are placeholders. The bend, hollow and ledge also have openings that lead nowhere yet, ready for more rooms: see `Onward` in their scenes.
+The names are placeholders. The bend, hollow and ledge also have openings that lead nowhere yet, ready for more rooms: they say "closed" in the [[Level Editor]].
 
 ## Decided
 
@@ -28,7 +28,7 @@ The names are placeholders. The bend, hollow and ledge also have openings that l
 - You can see most of a room from anywhere in it: see the zoom in [[Maps]].
 - Moss grows in big patches, with grass and rubble along the foot of the walls.
 
-[[Cave Rooms]] explains how the rooms are built, and [[Art Style]] how they should look.
+The [[Level Editor]] is where the rooms are made, and [[Art Style]] how they should look.
 
 ## The rule that matters most
 

@@ -1,6 +1,6 @@
 @tool
 extends RefCounted
-## Turns a map scene into the file that the server and the client's movement
+## Turns a map scene, or a level from the level editor, into the file that the server and the client's movement
 ## prediction both use: what is solid, and where the doorways are.
 ##
 ## Solid things are tiles whose "solid" custom data is on, rectangle collision
@@ -13,6 +13,10 @@ const OUTPUT := "res://shared/maps/"
 
 
 static func export_map(scene_path: String) -> bool:
+	var map_name := scene_path.get_file().get_basename()
+	if Level.exists(map_name):
+		push_warning("%s is made in the level editor now, so saving this scene changes nothing in the game" % map_name)
+		return true
 	var scene := ResourceLoader.load(scene_path, "", ResourceLoader.CACHE_MODE_IGNORE) as PackedScene
 	if scene == null:
 		push_error("Could not load map scene %s" % scene_path)
@@ -51,25 +55,37 @@ static func export_map(scene_path: String) -> bool:
 			continue
 		exits.append({"area": _corners(exit.area()), "map": exit.to_map, "to": exit.arrive_at})
 
+	var spawn_at := spawn.position
 	var size := room.size if room != null else ground.get_used_rect().end * ground.tile_set.tile_size
+	root.free()
+	return write(map_name, {
+		"width": size.x, "height": size.y, "spawn": _pair(spawn_at),
+		"arrivals": arrivals, "exits": exits, "solids": solids.map(_corners),
+	})
+
+
+## The same for a level from the level editor.
+static func export_level(level: Level) -> bool:
+	return write(level.name, LevelSolids.map_data(level))
+
+
+static func write(map_name: String, map: Dictionary) -> bool:
 	var lines := PackedStringArray([
-		'\t"width": %d' % size.x,
-		'\t"height": %d' % size.y,
-		'\t"spawn": %s' % JSON.stringify(_pair(spawn.position)),
-		'\t"arrivals": %s' % JSON.stringify(arrivals),
-		'\t"exits": %s' % _list(exits),
-		'\t"solids": %s' % _list(solids.map(_corners)),
+		'\t"width": %d' % map.width,
+		'\t"height": %d' % map.height,
+		'\t"spawn": %s' % JSON.stringify(map.spawn),
+		'\t"arrivals": %s' % JSON.stringify(map.arrivals),
+		'\t"exits": %s' % _list(map.exits),
+		'\t"solids": %s' % _list(map.solids),
 	])
-	var output := OUTPUT + scene_path.get_file().get_basename() + ".json"
+	var output := OUTPUT + map_name + ".json"
 	var file := FileAccess.open(output, FileAccess.WRITE)
 	if file == null:
 		push_error("Could not write %s" % output)
-		root.free()
 		return false
 	file.store_string("{\n%s\n}\n" % ",\n".join(lines))
 	file.close()
-	print("Exported %d solid areas and %d doorways to %s" % [solids.size(), exits.size(), output])
-	root.free()
+	print("Exported %d solid areas and %d doorways to %s" % [map.solids.size(), map.exits.size(), output])
 	return true
 
 
