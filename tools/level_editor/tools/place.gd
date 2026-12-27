@@ -114,7 +114,7 @@ func release(_at: Vector2, right: bool) -> void:
 		_open_up(_placed)
 	editor.select([_placed.id])
 	_placed = {}
-	if values.get("vary", false):
+	if _new.has("look") and values.vary: # The setting stays on for kinds without looks.
 		var last: Dictionary = LevelKinds.ALL[kind].fields.filter(func(field: Dictionary) -> bool: return field.name == "look")[0]
 		_new.look = randi_range(last.min, last.max)
 	editor.changed(true)

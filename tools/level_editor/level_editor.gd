@@ -461,6 +461,8 @@ func duplicate_selected() -> void:
 
 func stamp_names() -> PackedStringArray:
 	var result := PackedStringArray()
+	if not DirAccess.dir_exists_absolute(STAMPS): # Made with the first stamp.
+		return result
 	for file in DirAccess.get_files_at(STAMPS):
 		if file.ends_with(".json"):
 			result.append(file.get_basename())
